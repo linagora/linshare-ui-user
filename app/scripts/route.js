@@ -236,35 +236,24 @@
         resolve: {
           currentFolder: function(workgroupNodesRestService, $transition$) {
             return workgroupNodesRestService.get(
-              $transition$.params().workgroupUuid, $transition$.params().workgroupUuid, true)
-              .catch(() => {
-                $transition$.abort();
-              });
+              $transition$.params().workgroupUuid, $transition$.params().workgroupUuid, true);
           },
           nodesList: function(currentFolder, workgroupNodesRestService, $transition$) {
-            return workgroupNodesRestService.getList($transition$.params().workgroupUuid)
-              .catch(() => {
-                $transition$.abort();
-              });
+            return workgroupNodesRestService.getList($transition$.params().workgroupUuid);
           },
           workgroup: function(currentFolder, nodesList, $transition$, sharedSpaceRestService) {
             return sharedSpaceRestService.get($transition$.params().workgroupUuid, {
               withRole: true,
               populateWorkspace: true
-            }).catch(() => {
-              $transition$.abort();
             });
           },
-          workgroupPermissions: function(workgroup, workgroupPermissionsService, $transition$) {
+          workgroupPermissions: function(workgroup, workgroupPermissionsService) {
             return workgroupPermissionsService
               .getWorkgroupsPermissions([workgroup])
               .then(function(workgroupPermissions) {
                 const permissions = workgroupPermissionsService.formatPermissions(workgroupPermissions);
 
                 return permissions[Object.keys(permissions)[0]];
-              })
-              .catch(() => {
-                $transition$.abort();
               });
           },
         }

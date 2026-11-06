@@ -198,12 +198,20 @@ angular
     });
 
     $state.defaultErrorHandler(function(error) {
+      var isUnavailableWorkgroup = error.detail &&
+        (error.detail.status === 403 || error.detail.status === 404) &&
+        $location.path().indexOf('/sharedspace/workgroups/') === 0;
+
       if (error.detail) {
         var message = error.detail.statusText || error.detail.message || error.message;
 
         $log.error('$transitions.onError - ', message);
       } else {
         $log.error('$transitions.onError - ', error);
+      }
+
+      if (isUnavailableWorkgroup) {
+        $state.go('sharedspace.all');
       }
     });
 

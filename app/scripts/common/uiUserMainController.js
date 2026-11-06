@@ -275,8 +275,15 @@
         var error = trans.error();
 
         if (error.detail) {
+          var targetStateName = trans.to().name || '';
+          var isWorkgroupRoute = targetStateName.indexOf('sharedspace.workgroups.') === 0;
+          var isUnavailableWorkgroup = isWorkgroupRoute &&
+            (error.detail.status === 403 || error.detail.status === 404);
+
           trans.abort();
-          if (error.detail.status >= 500 || error.detail.status === 401) {
+          if (isUnavailableWorkgroup) {
+            $state.go('sharedspace.all');
+          } else if (error.detail.status >= 500 || error.detail.status === 401) {
             $state.go(URL_LOGIN);
           } else {
             $state.go(URL_HOME);
