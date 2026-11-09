@@ -20,6 +20,7 @@ angular
     $translatePartialLoaderProvider.addPart('notification');
     $translateProvider.addInterpolation('$translateMessageFormatInterpolation');
     $translateProvider.useMissingTranslationHandler('welcomeMessageService');
+    $translateProvider.useSanitizeValueStrategy('sanitizeParameters');
     $translateProvider.preferredLanguage('en-US');
     $translateProvider.fallbackLanguage('en-US');
 
