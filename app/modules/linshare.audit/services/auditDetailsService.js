@@ -452,17 +452,20 @@
      */
     function setSentenceVars(auditAction) {
       var vars = {
-        authorName: '<b>' + auditAction.authorName + '</b>',
+        authorName: '<b>' + _.escape(auditAction.authorName) + '</b>',
         // TODO : add uib tooltip
-        dateVarious: '<b title="' + auditAction.dateMediumVarious + '">' + auditAction.dateShortVarious + '</b>',
-        userVarious: '<span class="activity-user-target">' + auditAction.userVarious + '</span>',
-        resourceName: '<span class="activity-resource-name">' + auditAction.resourceName + '</span>',
-        resourceNameVarious: '<span class="activity-resource-name">' + auditAction.resourceNameVarious + '</span>',
-        updatedValues: '<b>' + auditAction.updatedValues + '</b>'
+        dateVarious: '<b title="' + _.escape(auditAction.dateMediumVarious) + '">' +
+          _.escape(auditAction.dateShortVarious) + '</b>',
+        userVarious: '<span class="activity-user-target">' + _.escape(auditAction.userVarious) + '</span>',
+        resourceName: '<span class="activity-resource-name">' + _.escape(auditAction.resourceName) + '</span>',
+        resourceNameVarious: '<span class="activity-resource-name">' +
+          _.escape(auditAction.resourceNameVarious) + '</span>',
+        updatedValues: '<b>' + _.escape(auditAction.updatedValues) + '</b>'
       };
 
       if (auditAction.copiedFrom) {
-        vars.resourceNameCopy = '<span class="activity-resource-name">' + auditAction.resourceNameCopy + '</span>';
+        vars.resourceNameCopy = '<span class="activity-resource-name">' +
+          _.escape(auditAction.resourceNameCopy) + '</span>';
       }
 
       return vars;
