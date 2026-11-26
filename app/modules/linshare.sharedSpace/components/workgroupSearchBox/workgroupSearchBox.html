@@ -2,13 +2,20 @@
   <div id="search-field-ctn">
     <div class="search-style">
       <div class="fg-line">
+        <label
+          class="sr-only"
+          for="workgroup-search-pattern-{{$id}}"
+        >
+          {{'FILTER_COMPONENT.PLACEHOLDER_FILE_NAME' | translate}}
+        </label>
         <input
+          id="workgroup-search-pattern-{{$id}}"
           type="text"
           class="form-control"
           autocomplete="off"
           ng-model="workgroupSearchBoxVm.params.pattern"
           ng-keypress="workgroupSearchBoxVm.submitOnEnter($event)"
-          translate-attr="{ placeholder: 'FILTER_COMPONENT.PLACEHOLDER_FILE_NAME '}"
+          translate-attr="{ placeholder: 'FILTER_COMPONENT.PLACEHOLDER_FILE_NAME'}"
         >
       </div>
     </div>
