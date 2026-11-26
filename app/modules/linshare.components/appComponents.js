@@ -32,6 +32,7 @@ require('./filters/remainingTimeFilter');
 require('./filters/translateIfFilter');
 require('./languageSelector/languageSelectorComponent');
 require('./languageSelector/languageSelectorController');
+require('./matchValue/matchValueDirective');
 require('./ownerLabel/ownerLabelDirective');
 require('./ownerLabel/ownerLabelService');
 require('./passwordValidator/passwordInputHintsComponent');

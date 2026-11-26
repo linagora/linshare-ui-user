@@ -37,6 +37,10 @@ function changePasswordController(
   };
 
   function changePassword(form) {
+    if (form.$invalid) {
+      return;
+    }
+
     changePasswordRestService.update(changePasswordVm.oldPassword, changePasswordVm.newPassword)
       .then(() => {
         toastService.success({key: 'CHANGE_PASSWORD.NOTIFICATION.SUCCESS'});

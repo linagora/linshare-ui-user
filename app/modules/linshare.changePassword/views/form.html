@@ -63,6 +63,7 @@
               <div class="col-sm-8" ng-class="{ 'has-error': form.oldPassword.$invalid }">
                 <input
                   ng-attr-type="{{ showPassword ? 'text' : 'password' }}"
+                  id="oldPassword"
                   name="oldPassword"
                   class="form-control fc-alt brd-2"
                   ng-model="changePasswordVm.oldPassword"
@@ -83,6 +84,7 @@
               <div class="col-sm-8" ng-class="{ 'has-error': form.newPassword.$invalid }">
                 <input
                   ng-attr-type="{{ showNewPwd ? 'text' : 'password' }}"
+                  id="newPassword"
                   name="newPassword"
                   class="form-control fc-alt brd-2"
                   ng-model="changePasswordVm.newPassword"
@@ -109,10 +111,11 @@
               <div class="col-sm-8" ng-class="{ 'has-error': form.newPasswordRetype.$invalid }">
                 <input
                   ng-attr-type="{{ showNewPwdRetype ? 'text' : 'password' }}"
+                  id="newPasswordRetype"
                   name="newPasswordRetype"
                   class="form-control fc-alt brd-2"
                   ng-model="changePasswordVm.newPasswordRetype"
-                  ng-pattern="changePasswordVm.newPassword"
+                  ls-match-value="form.newPassword.$viewValue"
                   required
                 >
                 <i
@@ -121,7 +124,7 @@
                   ng-class="{'zmdi-eye': showNewPwdRetype, 'zmdi-eye-off': !showNewPwdRetype }"
                   ng-click="showNewPwdRetype = !showNewPwdRetype"
                 ></i>
-                <small ng-show="form.newPasswordRetype.$error.pattern" translate>CHANGE_PASSWORD.FORM.ERROR.MATCHING</small>
+                <small ng-show="form.newPasswordRetype.$error.match" translate>CHANGE_PASSWORD.FORM.ERROR.MATCHING</small>
               </div>
             </div>
 
