@@ -42,7 +42,7 @@ function userAutocompleteInputController(
       authenticationRestService.getCurrentUser(),
       functionalityRestService.getAll()
     ]).then(([loggedUser, { COMPLETION, GUESTS }]) => {
-      inputVm.canCreateGuest =  GUESTS.enable && inputVm.allowCreatingGuest;
+      inputVm.canCreateGuest = GUESTS.enable && loggedUser.canCreateGuest && inputVm.allowCreatingGuest;
       inputVm.textLengthToTriggerSearch = COMPLETION.value;
 
       if (loggedUser.restricted || loggedUser.restrictedContacts) {

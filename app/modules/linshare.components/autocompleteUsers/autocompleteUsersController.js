@@ -51,6 +51,7 @@
       autocompleteUsersVm.searchUsersAccount = searchUsersAccount;
       autocompleteUsersVm.userRepresentation = userRepresentation;
       autocompleteUsersVm.handlingUserSelection = false;
+      autocompleteUsersVm.canCreateGuest = false;
 
       activate();
     }
@@ -70,7 +71,7 @@
         var functionalities = promises[0];
 
         autocompleteUsersVm.functionality = functionalities.COMPLETION;
-        autocompleteUsersVm.canCreateGuest = functionalities.GUESTS.enable;
+        autocompleteUsersVm.canCreateGuest = functionalities.GUESTS.enable && promises[1].canCreateGuest === true;
         autocompleteUsersVm.functionality.value = autocompleteUsersVm.functionality.value || 3;
 
         if (promises[1].accountType === lsAppConfig.accountType.guest && promises[1].restricted || promises[1].accountType === lsAppConfig.accountType.guest && promises[1].restrictedContacts) {

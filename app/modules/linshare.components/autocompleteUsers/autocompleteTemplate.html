@@ -52,7 +52,7 @@
           COMPONENTS.AUTOCOMPLETE_USERS.INVALID_EMPTY
         </span>
         <a
-          data-ng-if="autocompleteUsersVm.withGuest && autocompleteUsersVm.canCreateGuest"
+          data-ng-if="autocompleteUsersVm.withGuest && autocompleteUsersVm.canCreateGuest === true"
           data-ui-sref="administration.guests({email: autocompleteUsersVm.currentPattern})"
         >
           - <span translate>COMPONENTS.AUTOCOMPLETE_USERS.CREATE_GUEST</span>
